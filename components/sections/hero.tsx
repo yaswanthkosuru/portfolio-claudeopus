@@ -102,26 +102,26 @@ export function Hero() {
         </FadeIn>
 
         {/* Name with character reveal */}
-        <h1 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tight mb-6">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight mb-6 break-words">
           <TextReveal text={personalInfo.name} delay={0.4} />
         </h1>
 
         {/* Title with gradient */}
-        <div className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-medium mb-8">
+        <div className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-medium mb-8">
           <span className="bg-gradient-to-r from-accent via-purple-500 to-accent bg-clip-text text-transparent bg-[size:200%] animate-gradient">
             <WordReveal text={personalInfo.title} delay={0.8} />
           </span>
         </div>
 
         {/* Short bio */}
-        <FadeIn delay={1.2} className="max-w-2xl mx-auto">
-          <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
+        <FadeIn delay={1.2} className="max-w-2xl mx-auto px-4">
+          <p className="text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed">
             {personalInfo.shortBio}
           </p>
         </FadeIn>
 
         {/* CTAs with magnetic effect */}
-        <FadeIn delay={1.5} className="flex flex-wrap items-center justify-center gap-4 mt-10">
+        <FadeIn delay={1.5} className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 mt-8 sm:mt-10 px-4">
           <MagneticWrapper strength={0.2}>
             <Button href="/projects" size="lg" className="group">
               <span>View My Work</span>
@@ -150,16 +150,16 @@ export function Hero() {
         </FadeIn>
 
         {/* Tech stack preview */}
-        <FadeIn delay={1.8} className="mt-16">
+        <FadeIn delay={1.8} className="mt-10 md:mt-16">
           <p className="text-xs text-muted-foreground uppercase tracking-widest mb-4">Tech Stack</p>
-          <div className="flex flex-wrap items-center justify-center gap-6 text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 md:gap-6 text-muted-foreground px-4">
             {["React", "Next.js", "Node.js", "Django", "LangChain", "PostgreSQL"].map((tech, i) => (
               <motion.span
                 key={tech}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 2 + i * 0.1 }}
-                className="text-sm font-medium hover:text-accent transition-colors cursor-default"
+                className="text-xs sm:text-sm font-medium hover:text-accent transition-colors cursor-default"
               >
                 {tech}
               </motion.span>
