@@ -1,26 +1,45 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useEffect, useState } from "react";
 import { TextReveal, WordReveal, FadeIn, GradientOrb, FloatingParticles, MagneticWrapper } from "@/components/animations";
 import { Button } from "@/components/ui";
 import { personalInfo } from "@/lib/data";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
+// Hook to detect mobile devices
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
+  return isMobile;
+}
+
 export function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
+  const isMobile = useIsMobile();
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end start"],
   });
 
-  const y1 = useTransform(scrollYProgress, [0, 1], [0, -150]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [0, -250]);
-  const y3 = useTransform(scrollYProgress, [0, 1], [0, -100]);
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.95]);
+  // Disable parallax transforms on mobile
+  const y1 = useTransform(scrollYProgress, [0, 1], [0, isMobile ? 0 : -150]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [0, isMobile ? 0 : -250]);
+  const y3 = useTransform(scrollYProgress, [0, 1], [0, isMobile ? 0 : -100]);
+  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, isMobile ? 1 : 0]);
+  const scale = useTransform(scrollYProgress, [0, 0.5], [1, isMobile ? 1 : 0.95]);
 
   return (
     <section

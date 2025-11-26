@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { cn } from "@/lib/utils";
 
@@ -20,20 +20,28 @@ export function TextReveal({
   once = true,
 }: TextRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once, amount: 0.5 });
+  const isInView = useInView(ref, { once, amount: 0.3 });
   const prefersReducedMotion = useReducedMotion();
+  const [hasAnimated, setHasAnimated] = useState(false);
+
+  useEffect(() => {
+    if (isInView && !hasAnimated) {
+      setHasAnimated(true);
+    }
+  }, [isInView, hasAnimated]);
 
   if (prefersReducedMotion) {
     return <span className={className}>{text}</span>;
   }
 
   const characters = text.split("");
+  const shouldAnimate = hasAnimated || isInView;
 
   return (
     <motion.span
       ref={ref}
       initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
+      animate={shouldAnimate ? "visible" : "hidden"}
       variants={{
         hidden: { opacity: 1 },
         visible: {
@@ -86,20 +94,28 @@ export function WordReveal({
   once = true,
 }: WordRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once, amount: 0.5 });
+  const isInView = useInView(ref, { once, amount: 0.3 });
   const prefersReducedMotion = useReducedMotion();
+  const [hasAnimated, setHasAnimated] = useState(false);
+
+  useEffect(() => {
+    if (isInView && !hasAnimated) {
+      setHasAnimated(true);
+    }
+  }, [isInView, hasAnimated]);
 
   if (prefersReducedMotion) {
     return <span className={className}>{text}</span>;
   }
 
   const words = text.split(" ");
+  const shouldAnimate = hasAnimated || isInView;
 
   return (
     <motion.span
       ref={ref}
       initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
+      animate={shouldAnimate ? "visible" : "hidden"}
       variants={{
         hidden: { opacity: 1 },
         visible: {

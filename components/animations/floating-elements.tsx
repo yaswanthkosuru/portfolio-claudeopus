@@ -1,9 +1,26 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useEffect, useState } from "react";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { cn } from "@/lib/utils";
+
+// Hook to detect mobile devices
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
+  return isMobile;
+}
 
 // Animated gradient orb that floats and pulses
 interface GradientOrbProps {
@@ -34,12 +51,14 @@ export function GradientOrb({
   animate = true,
 }: GradientOrbProps) {
   const prefersReducedMotion = useReducedMotion();
+  const isMobile = useIsMobile();
 
-  if (prefersReducedMotion || !animate) {
+  // Disable animation on mobile or when reduced motion is preferred
+  if (prefersReducedMotion || !animate || isMobile) {
     return (
       <div
         className={cn(
-          "rounded-full blur-3xl",
+          "rounded-full blur-3xl opacity-60",
           orbColors[color],
           orbSizes[size],
           className
@@ -77,8 +96,10 @@ interface FloatingParticlesProps {
 
 export function FloatingParticles({ count = 20, className }: FloatingParticlesProps) {
   const prefersReducedMotion = useReducedMotion();
+  const isMobile = useIsMobile();
 
-  if (prefersReducedMotion) {
+  // Don't render particles on mobile or when reduced motion is preferred
+  if (prefersReducedMotion || isMobile) {
     return null;
   }
 
